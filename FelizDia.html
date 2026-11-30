@@ -534,4 +534,658 @@ h1 span {
 
 
 /* =============================
-   ANIM
+   ANIMACIONES
+============================= */
+
+@keyframes caer {
+
+    0% {
+
+        transform:
+
+            translate3d(
+                0,
+                -120px,
+                0
+            )
+
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    10% {
+
+        opacity: 0.85;
+    }
+
+    90% {
+
+        opacity: 0.70;
+    }
+
+    100% {
+
+        transform:
+
+            translate3d(
+                var(--movimiento),
+                110vh,
+                0
+            )
+
+            rotate(540deg);
+
+        opacity: 0;
+    }
+}
+
+
+@keyframes flotar {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+    }
+
+    50% {
+
+        transform:
+
+            translateY(-7px)
+            scale(1.05);
+    }
+}
+
+
+@keyframes aparecer {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(10px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* =============================
+   CELULARES
+============================= */
+
+@media (
+    max-width: 600px
+) {
+
+    .madre-app {
+
+        padding:
+            25px
+            12px;
+
+        min-height: 100svh;
+    }
+
+    .tarjeta {
+
+        padding:
+
+            38px
+            20px
+            32px;
+
+        border-radius: 26px;
+    }
+
+    .flores-superiores {
+
+        font-size: 29px;
+
+        letter-spacing: 4px;
+    }
+
+    .subtitulo {
+
+        font-size: 10px;
+
+        letter-spacing: 3px;
+    }
+
+    .mensaje-principal {
+
+        font-size: 17px;
+
+        line-height: 1.6;
+    }
+
+    .mensaje-secundario {
+
+        font-size: 14px;
+
+        line-height: 1.7;
+    }
+
+    .frase {
+
+        padding:
+            15px
+            15px;
+
+        margin:
+            21px auto;
+
+        font-size: 15px;
+    }
+
+    .boton {
+
+        width: 100%;
+
+        max-width: 300px;
+    }
+
+    .sorpresa {
+
+        font-size: 15px;
+    }
+}
+
+
+/* =============================
+   PANTALLAS PEQUEÑAS
+============================= */
+
+@media (
+    max-width: 380px
+) {
+
+    h1 {
+
+        font-size: 39px;
+    }
+
+    .tarjeta {
+
+        padding:
+
+            32px
+            16px
+            27px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div
+    id="madreApp"
+    class="madre-app"
+>
+
+
+    <!-- LLUVIA -->
+
+    <div
+        id="lluvia"
+        aria-hidden="true"
+    ></div>
+
+
+    <!-- DECORACION -->
+
+    <div
+        class="blur blur1"
+    ></div>
+
+    <div
+        class="blur blur2"
+    ></div>
+
+
+    <!-- TARJETA -->
+
+    <main class="tarjeta">
+
+
+        <div
+            class="flores-superiores"
+        >
+
+            🌸 🌷 🌸
+
+        </div>
+
+
+        <p class="subtitulo">
+
+            CON TODO MI AMOR
+
+        </p>
+
+
+        <h1>
+
+            Feliz Día
+
+            <br>
+
+            <span>
+                de la Madre
+            </span>
+
+        </h1>
+
+
+        <div class="divisor">
+
+            <span
+                class="linea"
+            ></span>
+
+            <span
+                class="corazon"
+            >
+
+                ♡
+
+            </span>
+
+            <span
+                class="linea derecha"
+            ></span>
+
+        </div>
+
+
+        <p
+            class="mensaje-principal"
+        >
+
+            Para la mujer que llena
+            cada día de ternura,
+            paciencia y amor.
+
+        </p>
+
+
+        <p
+            class="mensaje-secundario"
+        >
+
+            Gracias por cada abrazo
+            que calma, por cada palabra
+            que inspira y por estar
+            presente en los momentos
+            que realmente importan.
+
+        </p>
+
+
+        <blockquote
+            class="frase"
+        >
+
+            “Tu amor convierte los
+            pequeños momentos en los
+            recuerdos más hermosos.”
+
+        </blockquote>
+
+
+        <button
+            type="button"
+            id="botonMensaje"
+            class="boton"
+        >
+
+            🌷 Descubre tu mensaje
+
+        </button>
+
+
+        <div
+            id="mensajeSorpresa"
+            class="sorpresa"
+            aria-live="polite"
+        ></div>
+
+
+        <p class="firma">
+
+            Con todo mi cariño ♡
+
+        </p>
+
+
+    </main>
+
+
+    <p
+        class="texto-inferior"
+    >
+
+        🌸 Un día para celebrar
+        a alguien verdaderamente
+        especial 🌸
+
+    </p>
+
+
+</div>
+
+
+<script>
+
+const app =
+document.querySelector("#madreApp");
+
+const lluvia =
+document.querySelector("#lluvia");
+
+const boton =
+document.querySelector("#botonMensaje");
+
+const sorpresa =
+document.querySelector("#mensajeSorpresa");
+
+
+/* =============================
+   FLORES DISPONIBLES
+============================= */
+
+const flores = [
+
+    "🌸",
+    "🌷",
+    "🌹",
+    "🪷"
+
+];
+
+
+/* =============================
+   CREAR UNA FLOR
+============================= */
+
+function crearFlor(
+    temporal = false
+) {
+
+    const flor =
+        document.createElement(
+            "span"
+        );
+
+    flor.className =
+        "petalo";
+
+
+    flor.textContent =
+
+        flores[
+            Math.floor(
+                Math.random()
+                *
+                flores.length
+            )
+        ];
+
+
+    flor.style.left =
+
+        Math.random()
+        *
+        100
+        +
+        "%";
+
+
+    flor.style.fontSize =
+
+        (
+            15
+            +
+            Math.random()
+            *
+            18
+        )
+        +
+        "px";
+
+
+    const duracion =
+
+        temporal
+
+        ?
+
+        4
+        +
+        Math.random()
+        *
+        3
+
+        :
+
+        8
+        +
+        Math.random()
+        *
+        8;
+
+
+    flor.style.animationDuration =
+
+        duracion
+        +
+        "s";
+
+
+    flor.style.animationDelay =
+
+        temporal
+
+        ?
+
+        "0s"
+
+        :
+
+        (
+            -
+            Math.random()
+            *
+            15
+        )
+        +
+        "s";
+
+
+    flor.style.setProperty(
+
+        "--movimiento",
+
+        (
+            -100
+            +
+            Math.random()
+            *
+            200
+        )
+        +
+        "px"
+
+    );
+
+
+    lluvia.appendChild(
+        flor
+    );
+
+
+    if (
+        temporal
+    ) {
+
+        setTimeout(
+
+            function () {
+
+                flor.remove();
+
+            },
+
+            duracion
+            *
+            1000
+            +
+            500
+
+        );
+
+    }
+
+}
+
+
+/* =============================
+   LLUVIA INICIAL
+============================= */
+
+for (
+    let i = 0;
+    i < 38;
+    i++
+) {
+
+    crearFlor();
+
+}
+
+
+/* =============================
+   MENSAJES PARA MAMÁ
+============================= */
+
+const mensajes = [
+
+    "🌷 Mamá, eres una de las bendiciones más hermosas de mi vida.",
+
+    "💗 Tu amor ha sido mi refugio, mi fuerza y mi inspiración.",
+
+    "🌸 Que la vida te devuelva multiplicado todo el amor que siempre has dado.",
+
+    "💐 Gracias por hacer del mundo un lugar más bonito con tu presencia.",
+
+    "💕 No existen palabras suficientes para agradecer todo el amor que me has dado.",
+
+    "🌹 Tu cariño, tus consejos y tu fortaleza son regalos que llevaré siempre en mi corazón.",
+
+    "✨ Hoy quiero recordarte lo especial, valiosa y maravillosa que eres."
+
+];
+
+
+let indiceMensaje = 0;
+
+
+/* =============================
+   BOTON SORPRESA
+============================= */
+
+boton.addEventListener(
+
+    "click",
+
+    function () {
+
+
+        sorpresa.classList.remove(
+            "animar"
+        );
+
+
+        void sorpresa.offsetWidth;
+
+
+        sorpresa.textContent =
+
+            mensajes[
+                indiceMensaje
+            ];
+
+
+        sorpresa.classList.add(
+            "animar"
+        );
+
+
+        indiceMensaje++;
+
+
+        if (
+            indiceMensaje
+            >=
+            mensajes.length
+        ) {
+
+            indiceMensaje = 0;
+
+        }
+
+
+        boton.innerHTML =
+
+            "💕 Otro mensaje para mamá";
+
+
+        /* Lluvia especial */
+
+        for (
+            let i = 0;
+            i < 12;
+            i++
+        ) {
+
+            setTimeout(
+
+                function () {
+
+                    crearFlor(true);
+
+                },
+
+                i
+                *
+                80
+
+            );
+
+        }
+
+    }
+
+);
+
+</script>
+
+
+</body>
+</html>
