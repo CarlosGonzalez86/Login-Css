@@ -1,1191 +1,603 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Feliz Día de la Madre</title>
-
-<style>
-
-* {
-    box-sizing: border-box;
-}
-
-html,
-body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    min-height: 100%;
-}
-
-body {
-    overflow-x: hidden;
-    font-family: Georgia, "Times New Roman", serif;
-}
-
-/* =============================
-   CONTENEDOR PRINCIPAL
-============================= */
-
-.madre-app {
-
-    --rosa: #e8a1b4;
-    --rosa-oscuro: #a75c76;
-    --lavanda: #b7a2d8;
-    --texto: #684d59;
-
-    position: relative;
-
-    min-height: 100vh;
-
-    overflow: hidden;
-
-    display: flex;
-    flex-direction: column;
-
-    justify-content: center;
-    align-items: center;
-
-    padding: 45px 18px;
-
-    color: var(--texto);
-
-    background:
-        radial-gradient(
-            circle at 10% 10%,
-            rgba(255, 219, 229, 0.8),
-            transparent 30%
-        ),
-        radial-gradient(
-            circle at 90% 85%,
-            rgba(218, 207, 247, 0.8),
-            transparent 35%
-        ),
-        linear-gradient(
-            135deg,
-            #fff7f4 0%,
-            #fbe9ef 32%,
-            #eee8fb 67%,
-            #e8f4f2 100%
-        );
-
-}
-
-
-/* =============================
-   DECORACIÓN DE FONDO
-============================= */
-
-.blur {
-
-    position: absolute;
-
-    border-radius: 50%;
-
-    filter: blur(30px);
-
-    opacity: 0.45;
-
-    pointer-events: none;
-}
-
-.blur1 {
-
-    width: 330px;
-    height: 330px;
-
-    background: #ffd5df;
-
-    top: -150px;
-    left: -140px;
-}
-
-.blur2 {
-
-    width: 350px;
-    height: 350px;
-
-    background: #d9cff7;
-
-    bottom: -160px;
-    right: -150px;
-}
-
-
-/* =============================
-   TARJETA
-============================= */
-
-.tarjeta {
-
-    position: relative;
-
-    z-index: 10;
-
-    width: min(680px, 100%);
-
-    padding: 48px 50px 42px;
-
-    text-align: center;
-
-    background: rgba(255, 255, 255, 0.72);
-
-    border: 1px solid rgba(255, 255, 255, 0.95);
-
-    border-radius: 32px;
-
-    box-shadow:
-
-        0 30px 80px rgba(121, 78, 104, 0.15),
-
-        inset 0 1px 0 rgba(255, 255, 255, 1);
-
-    backdrop-filter: blur(13px);
-
-    -webkit-backdrop-filter: blur(13px);
-}
-
-
-/* =============================
-   FLORES SUPERIORES
-============================= */
-
-.flores-superiores {
-
-    font-size: 35px;
-
-    letter-spacing: 8px;
-
-    margin-bottom: 12px;
-
-    animation: flotar 3.5s ease-in-out infinite;
-}
-
-
-/* =============================
-   TEXTO SUPERIOR
-============================= */
-
-.subtitulo {
-
-    margin:
-
-        5px 0
-        10px;
-
-    font-family: Arial, sans-serif;
-
-    font-size: 11px;
-
-    font-weight: bold;
-
-    letter-spacing: 4px;
-
-    color: #a77b8c;
-}
-
-
-/* =============================
-   TITULO
-============================= */
-
-h1 {
-
-    margin: 0;
-
-    font-size: clamp(
-        43px,
-        7vw,
-        70px
-    );
-
-    font-weight: 500;
-
-    line-height: 1;
-
-    color: #a45e77;
-
-    text-shadow:
-        0 3px 18px
-        rgba(183, 117, 143, 0.14);
-}
-
-h1 span {
-
-    color: #8d78b1;
-
-    font-style: italic;
-}
-
-
-/* =============================
-   DIVISOR
-============================= */
-
-.divisor {
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    gap: 12px;
-
-    margin: 26px auto;
-
-    color: #d493aa;
-}
-
-.linea {
-
-    display: block;
-
-    width: 60px;
-
-    height: 1px;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #d8a9b9
-    );
-}
-
-.linea.derecha {
-
-    background: linear-gradient(
-        90deg,
-        #d8a9b9,
-        transparent
-    );
-}
-
-.corazon {
-
-    font-size: 21px;
-}
-
-
-/* =============================
-   MENSAJES
-============================= */
-
-.mensaje-principal {
-
-    max-width: 530px;
-
-    margin:
-        0 auto
-        14px;
-
-    font-size: 19px;
-
-    line-height: 1.65;
-
-    color: #78596a;
-}
-
-.mensaje-secundario {
-
-    max-width: 555px;
-
-    margin: auto;
-
-    font-family: Arial, sans-serif;
-
-    font-size: 15px;
-
-    line-height: 1.8;
-
-    color: #7d6971;
-}
-
-
-/* =============================
-   FRASE
-============================= */
-
-.frase {
-
-    max-width: 540px;
-
-    margin:
-        25px auto;
-
-    padding:
-        18px
-        24px;
-
-    background:
-        rgba(
-            244,
-            226,
-            238,
-            0.55
-        );
-
-    border-radius: 18px;
-
-    color: #98697c;
-
-    font-size: 17px;
-
-    font-style: italic;
-
-    line-height: 1.6;
-}
-
-
-/* =============================
-   BOTON
-============================= */
-
-.boton {
-
-    border: none;
-
-    border-radius: 50px;
-
-    padding:
-
-        15px
-        28px;
-
-    background:
-
-        linear-gradient(
-            135deg,
-            #e49ab1,
-            #ac91d0
-        );
-
-    color: white;
-
-    font-family: Arial, sans-serif;
-
-    font-size: 14px;
-
-    font-weight: bold;
-
-    cursor: pointer;
-
-    box-shadow:
-
-        0 10px 25px
-        rgba(
-            179,
-            132,
-            167,
-            0.30
-        );
-
-    transition:
-
-        transform 0.25s ease,
-
-        box-shadow 0.25s ease;
-}
-
-.boton:hover {
-
-    transform:
-
-        translateY(-3px)
-        scale(1.02);
-
-    box-shadow:
-
-        0 16px 35px
-        rgba(
-            179,
-            132,
-            167,
-            0.36
-        );
-}
-
-.boton:active {
-
-    transform:
-        translateY(0)
-        scale(0.98);
-}
-
-
-/* =============================
-   MENSAJE SORPRESA
-============================= */
-
-.sorpresa {
-
-    min-height: 30px;
-
-    max-width: 520px;
-
-    margin:
-
-        18px auto
-        0;
-
-    color: #9b6179;
-
-    font-size: 17px;
-
-    font-weight: bold;
-
-    line-height: 1.5;
-
-    transition: 0.4s;
-}
-
-.sorpresa.animar {
-
-    animation:
-        aparecer
-        0.6s ease;
-}
-
-
-/* =============================
-   FIRMA
-============================= */
-
-.firma {
-
-    margin:
-
-        12px 0
-        0;
-
-    color: #ad8292;
-
-    font-size: 16px;
-
-    font-style: italic;
-}
-
-
-/* =============================
-   TEXTO INFERIOR
-============================= */
-
-.texto-inferior {
-
-    position: relative;
-
-    z-index: 10;
-
-    text-align: center;
-
-    margin:
-        25px 0
-        0;
-
-    padding:
-
-        0
-        12px;
-
-    font-family: Arial, sans-serif;
-
-    font-size: 12px;
-
-    font-weight: 600;
-
-    color: #947786;
-}
-
-
-/* =============================
-   LLUVIA DE FLORES
-============================= */
-
-.petalo {
-
-    position: absolute;
-
-    top: -80px;
-
-    z-index: 2;
-
-    pointer-events: none;
-
-    user-select: none;
-
-    opacity: 0;
-
-    filter:
-
-        drop-shadow(
-            0 4px 4px
-            rgba(119, 67, 94, 0.10)
-        );
-
-    animation:
-
-        caer
-        linear
-        infinite;
-}
-
-
-/* =============================
-   ANIMACIONES
-============================= */
-
-@keyframes caer {
-
-    0% {
-
-        transform:
-
-            translate3d(
-                0,
-                -120px,
-                0
-            )
-
-            rotate(0deg);
-
-        opacity: 0;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8edf2">
+  <title>Feliz Día de la Madre</title>
+
+  <style>
+    :root {
+      --rosa: #a45e77;
+      --lavanda: #8d78b1;
+      --texto: #684d59;
     }
 
-    10% {
+    * { box-sizing: border-box; }
 
-        opacity: 0.85;
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
     }
 
-    90% {
-
-        opacity: 0.70;
+    body {
+      overflow-x: hidden;
+      color: var(--texto);
+      font-family: Georgia, "Times New Roman", serif;
     }
 
-    100% {
-
-        transform:
-
-            translate3d(
-                var(--movimiento),
-                110vh,
-                0
-            )
-
-            rotate(540deg);
-
-        opacity: 0;
-    }
-}
-
-
-@keyframes flotar {
-
-    0%,
-    100% {
-
-        transform:
-            translateY(0);
-    }
-
-    50% {
-
-        transform:
-
-            translateY(-7px)
-            scale(1.05);
-    }
-}
-
-
-@keyframes aparecer {
-
-    from {
-
-        opacity: 0;
-
-        transform:
-            translateY(10px);
-    }
-
-    to {
-
-        opacity: 1;
-
-        transform:
-            translateY(0);
-    }
-}
-
-
-/* =============================
-   CELULARES
-============================= */
-
-@media (
-    max-width: 600px
-) {
+    button, input { font: inherit; }
 
     .madre-app {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 32px 18px;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255, 219, 229, .85), transparent 30%),
+        radial-gradient(circle at 90% 85%, rgba(218, 207, 247, .85), transparent 35%),
+        linear-gradient(135deg, #fff7f4, #fbe9ef 32%, #eee8fb 67%, #e8f4f2);
+    }
 
-        padding:
-            25px
-            12px;
+    .blur {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      filter: blur(30px);
+      opacity: .45;
+      pointer-events: none;
+    }
 
-        min-height: 100svh;
+    .blur1 {
+      top: -170px;
+      left: -150px;
+      background: #ffd5df;
+    }
+
+    .blur2 {
+      right: -160px;
+      bottom: -170px;
+      background: #d9cff7;
     }
 
     .tarjeta {
-
-        padding:
-
-            38px
-            20px
-            32px;
-
-        border-radius: 26px;
+      position: relative;
+      z-index: 10;
+      width: min(680px, 100%);
+      padding: 42px 50px 36px;
+      text-align: center;
+      background: rgba(255, 255, 255, .78);
+      border: 1px solid rgba(255, 255, 255, .95);
+      border-radius: 32px;
+      box-shadow:
+        0 30px 80px rgba(121, 78, 104, .15),
+        inset 0 1px 0 #fff;
+      backdrop-filter: blur(13px);
+      -webkit-backdrop-filter: blur(13px);
+      animation: aparecer-tarjeta .8s ease-out both;
     }
 
     .flores-superiores {
-
-        font-size: 29px;
-
-        letter-spacing: 4px;
+      margin-bottom: 10px;
+      font-size: 35px;
+      letter-spacing: 8px;
+      animation: flotar 3.5s ease-in-out infinite;
     }
 
     .subtitulo {
+      margin: 5px 0 10px;
+      color: #a77b8c;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+    }
 
-        font-size: 10px;
+    h1 {
+      margin: 0;
+      color: var(--rosa);
+      font-size: clamp(43px, 7vw, 70px);
+      font-weight: 500;
+      line-height: 1;
+      text-shadow: 0 3px 18px rgba(183, 117, 143, .14);
+    }
 
-        letter-spacing: 3px;
+    h1 span {
+      color: var(--lavanda);
+      font-style: italic;
+    }
+
+    .divisor {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 22px auto;
+      color: #d493aa;
+    }
+
+    .linea {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d8a9b9);
+    }
+
+    .linea.derecha {
+      background: linear-gradient(90deg, #d8a9b9, transparent);
+    }
+
+    .corazon { font-size: 21px; }
+
+    .personalizar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      max-width: 420px;
+      margin: 0 auto 18px;
+    }
+
+    .personalizar label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    .personalizar input {
+      min-width: 0;
+      flex: 1;
+      border: 1px solid #dfc6d0;
+      border-radius: 999px;
+      padding: 12px 16px;
+      color: var(--texto);
+      background: rgba(255, 255, 255, .8);
+      outline: none;
+    }
+
+    .personalizar input:focus {
+      border-color: #b67f96;
+      box-shadow: 0 0 0 3px rgba(182, 127, 150, .16);
     }
 
     .mensaje-principal {
-
-        font-size: 17px;
-
-        line-height: 1.6;
+      max-width: 530px;
+      margin: 0 auto 12px;
+      color: #78596a;
+      font-size: 19px;
+      line-height: 1.65;
     }
 
     .mensaje-secundario {
-
-        font-size: 14px;
-
-        line-height: 1.7;
+      max-width: 555px;
+      margin: 0 auto;
+      color: #7d6971;
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
     }
 
     .frase {
+      max-width: 540px;
+      margin: 22px auto;
+      padding: 16px 24px;
+      border-radius: 18px;
+      color: #98697c;
+      background: rgba(244, 226, 238, .65);
+      font-size: 17px;
+      font-style: italic;
+      line-height: 1.6;
+    }
 
-        padding:
-            15px
-            15px;
-
-        margin:
-            21px auto;
-
-        font-size: 15px;
+    .acciones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
     }
 
     .boton {
+      border: 0;
+      border-radius: 50px;
+      padding: 15px 24px;
+      color: white;
+      background: linear-gradient(135deg, #e49ab1, #ac91d0);
+      box-shadow: 0 10px 25px rgba(179, 132, 167, .30);
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
 
-        width: 100%;
+    .boton-secundario {
+      color: #805c70;
+      background: rgba(255, 255, 255, .78);
+      border: 1px solid #dfc6d0;
+      box-shadow: none;
+    }
 
-        max-width: 300px;
+    .boton:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .boton:active {
+      transform: translateY(0) scale(.98);
+    }
+
+    .boton:focus-visible {
+      outline: 3px solid rgba(141, 120, 177, .42);
+      outline-offset: 3px;
     }
 
     .sorpresa {
+      min-height: 52px;
+      max-width: 520px;
+      margin: 16px auto 0;
+      color: #9b6179;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
 
+    .sorpresa.animar {
+      animation: aparecer .6s ease;
+    }
+
+    .firma {
+      margin: 10px 0 0;
+      color: #ad8292;
+      font-size: 16px;
+      font-style: italic;
+    }
+
+    .texto-inferior {
+      position: relative;
+      z-index: 10;
+      margin: 20px 0 0;
+      padding: 0 12px;
+      color: #947786;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .petalo {
+      position: absolute;
+      top: -80px;
+      z-index: 2;
+      opacity: 0;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 4px 4px rgba(119, 67, 94, .10));
+      animation: caer linear infinite;
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translate3d(0, -120px, 0) rotate(0);
+        opacity: 0;
+      }
+      10% { opacity: .85; }
+      90% { opacity: .70; }
+      100% {
+        transform: translate3d(var(--movimiento), 110vh, 0) rotate(540deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px) scale(1.05); }
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes aparecer-tarjeta {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .madre-app {
+        justify-content: flex-start;
+        padding: 18px 10px;
+      }
+
+      .tarjeta {
+        padding: 30px 18px 26px;
+        border-radius: 24px;
+      }
+
+      .flores-superiores {
+        font-size: 29px;
+        letter-spacing: 4px;
+      }
+
+      .subtitulo { letter-spacing: 3px; }
+      .mensaje-principal { font-size: 17px; }
+      .mensaje-secundario { font-size: 14px; }
+
+      .frase {
+        margin: 18px auto;
+        padding: 14px 15px;
         font-size: 15px;
-    }
-}
+      }
 
+      .personalizar,
+      .acciones {
+        flex-direction: column;
+      }
 
-/* =============================
-   PANTALLAS PEQUEÑAS
-============================= */
+      .personalizar input,
+      .boton {
+        width: 100%;
+      }
 
-@media (
-    max-width: 380px
-) {
-
-    h1 {
-
-        font-size: 39px;
+      .sorpresa { font-size: 15px; }
     }
 
-    .tarjeta {
-
-        padding:
-
-            32px
-            16px
-            27px;
+    @media (max-width: 380px) {
+      h1 { font-size: 39px; }
+      .tarjeta { padding: 26px 14px 22px; }
     }
 
-}
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
 
-</style>
+      .petalo { display: none; }
+    }
 
+    @media print {
+      .personalizar,
+      .acciones,
+      .petalo,
+      .texto-inferior {
+        display: none !important;
+      }
+
+      .madre-app {
+        min-height: auto;
+        background: #fff7f4;
+      }
+
+      .tarjeta { box-shadow: none; }
+    }
+  </style>
 </head>
 
-
 <body>
-
-
-<div
-    id="madreApp"
-    class="madre-app"
->
-
-
-    <!-- LLUVIA -->
-
-    <div
-        id="lluvia"
-        aria-hidden="true"
-    ></div>
-
-
-    <!-- DECORACION -->
-
-    <div
-        class="blur blur1"
-    ></div>
-
-    <div
-        class="blur blur2"
-    ></div>
-
-
-    <!-- TARJETA -->
+  <div id="madreApp" class="madre-app">
+    <div id="lluvia" aria-hidden="true"></div>
+    <div class="blur blur1" aria-hidden="true"></div>
+    <div class="blur blur2" aria-hidden="true"></div>
 
     <main class="tarjeta">
+      <div class="flores-superiores" aria-hidden="true">🌸 🌷 🌸</div>
 
+      <p class="subtitulo">CON TODO MI AMOR</p>
 
-        <div
-            class="flores-superiores"
+      <h1>Feliz Día <br><span>de la Madre</span></h1>
+
+      <div class="divisor" aria-hidden="true">
+        <span class="linea"></span>
+        <span class="corazon">♡</span>
+        <span class="linea derecha"></span>
+      </div>
+
+      <form class="personalizar" id="formPersonalizar">
+        <label for="nombreMama">Nombre de mamá</label>
+        <input
+          id="nombreMama"
+          name="nombreMama"
+          type="text"
+          maxlength="30"
+          placeholder="Escribe su nombre"
+          autocomplete="given-name"
         >
-
-            🌸 🌷 🌸
-
-        </div>
-
-
-        <p class="subtitulo">
-
-            CON TODO MI AMOR
-
-        </p>
-
-
-        <h1>
-
-            Feliz Día
-
-            <br>
-
-            <span>
-                de la Madre
-            </span>
-
-        </h1>
-
-
-        <div class="divisor">
-
-            <span
-                class="linea"
-            ></span>
-
-            <span
-                class="corazon"
-            >
-
-                ♡
-
-            </span>
-
-            <span
-                class="linea derecha"
-            ></span>
-
-        </div>
-
-
-        <p
-            class="mensaje-principal"
-        >
-
-            Para la mujer que llena
-            cada día de ternura,
-            paciencia y amor.
-
-        </p>
-
-
-        <p
-            class="mensaje-secundario"
-        >
-
-            Gracias por cada abrazo
-            que calma, por cada palabra
-            que inspira y por estar
-            presente en los momentos
-            que realmente importan.
-
-        </p>
-
-
-        <blockquote
-            class="frase"
-        >
-
-            “Tu amor convierte los
-            pequeños momentos en los
-            recuerdos más hermosos.”
-
-        </blockquote>
-
-
-        <button
-            type="button"
-            id="botonMensaje"
-            class="boton"
-        >
-
-            🌷 Descubre tu mensaje
-
+        <button class="boton boton-secundario" type="submit">
+          Personalizar
         </button>
+      </form>
 
+      <p class="mensaje-principal" id="mensajePrincipal">
+        Para la mujer que llena cada día de ternura, paciencia y amor.
+      </p>
 
-        <div
-            id="mensajeSorpresa"
-            class="sorpresa"
-            aria-live="polite"
-        ></div>
+      <p class="mensaje-secundario">
+        Gracias por cada abrazo que calma, por cada palabra que inspira
+        y por estar presente en los momentos que realmente importan.
+      </p>
 
+      <blockquote class="frase">
+        “Tu amor convierte los pequeños momentos en los recuerdos más hermosos.”
+      </blockquote>
 
-        <p class="firma">
+      <div class="acciones">
+        <button type="button" id="botonMensaje" class="boton">
+          🌷 Descubre tu mensaje
+        </button>
+        <button type="button" id="botonCompartir" class="boton boton-secundario">
+          Compartir
+        </button>
+      </div>
 
-            Con todo mi cariño ♡
+      <div
+        id="mensajeSorpresa"
+        class="sorpresa"
+        aria-live="polite"
+      ></div>
 
-        </p>
-
-
+      <p class="firma">
+        Con todo mi cariño <span aria-hidden="true">♡</span>
+      </p>
     </main>
 
-
-    <p
-        class="texto-inferior"
-    >
-
-        🌸 Un día para celebrar
-        a alguien verdaderamente
-        especial 🌸
-
+    <p class="texto-inferior">
+      🌸 Un día para celebrar a alguien verdaderamente especial 🌸
     </p>
+  </div>
 
+  <script>
+    const lluvia = document.querySelector("#lluvia");
+    const boton = document.querySelector("#botonMensaje");
+    const botonCompartir = document.querySelector("#botonCompartir");
+    const sorpresa = document.querySelector("#mensajeSorpresa");
+    const form = document.querySelector("#formPersonalizar");
+    const nombreInput = document.querySelector("#nombreMama");
+    const mensajePrincipal = document.querySelector("#mensajePrincipal");
 
-</div>
+    const flores = ["🌸", "🌷", "🌹", "🪷"];
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
+    function escaparHTML(texto) {
+      const elemento = document.createElement("span");
+      elemento.textContent = texto;
+      return elemento.innerHTML;
+    }
 
-<script>
+    function crearFlor(temporal = false) {
+      const flor = document.createElement("span");
 
-const app =
-document.querySelector("#madreApp");
+      flor.className = "petalo";
+      flor.setAttribute("aria-hidden", "true");
+      flor.textContent =
+        flores[Math.floor(Math.random() * flores.length)];
 
-const lluvia =
-document.querySelector("#lluvia");
+      flor.style.left = `${Math.random() * 100}%`;
+      flor.style.fontSize = `${15 + Math.random() * 18}px`;
 
-const boton =
-document.querySelector("#botonMensaje");
+      const duracion = temporal
+        ? 4 + Math.random() * 3
+        : 8 + Math.random() * 8;
 
-const sorpresa =
-document.querySelector("#mensajeSorpresa");
+      flor.style.animationDuration = `${duracion}s`;
+      flor.style.animationDelay = temporal
+        ? "0s"
+        : `${-Math.random() * 15}s`;
 
-
-/* =============================
-   FLORES DISPONIBLES
-============================= */
-
-const flores = [
-
-    "🌸",
-    "🌷",
-    "🌹",
-    "🪷"
-
-];
-
-
-/* =============================
-   CREAR UNA FLOR
-============================= */
-
-function crearFlor(
-    temporal = false
-) {
-
-    const flor =
-        document.createElement(
-            "span"
-        );
-
-    flor.className =
-        "petalo";
-
-
-    flor.textContent =
-
-        flores[
-            Math.floor(
-                Math.random()
-                *
-                flores.length
-            )
-        ];
-
-
-    flor.style.left =
-
-        Math.random()
-        *
-        100
-        +
-        "%";
-
-
-    flor.style.fontSize =
-
-        (
-            15
-            +
-            Math.random()
-            *
-            18
-        )
-        +
-        "px";
-
-
-    const duracion =
-
-        temporal
-
-        ?
-
-        4
-        +
-        Math.random()
-        *
-        3
-
-        :
-
-        8
-        +
-        Math.random()
-        *
-        8;
-
-
-    flor.style.animationDuration =
-
-        duracion
-        +
-        "s";
-
-
-    flor.style.animationDelay =
-
-        temporal
-
-        ?
-
-        "0s"
-
-        :
-
-        (
-            -
-            Math.random()
-            *
-            15
-        )
-        +
-        "s";
-
-
-    flor.style.setProperty(
-
+      flor.style.setProperty(
         "--movimiento",
+        `${-100 + Math.random() * 200}px`
+      );
 
-        (
-            -100
-            +
-            Math.random()
-            *
-            200
-        )
-        +
-        "px"
+      lluvia.appendChild(flor);
 
-    );
-
-
-    lluvia.appendChild(
-        flor
-    );
-
-
-    if (
-        temporal
-    ) {
-
-        setTimeout(
-
-            function () {
-
-                flor.remove();
-
-            },
-
-            duracion
-            *
-            1000
-            +
-            500
-
+      if (temporal) {
+        window.setTimeout(
+          () => flor.remove(),
+          (duracion * 1000) + 500
         );
-
+      }
     }
 
-}
-
-
-/* =============================
-   LLUVIA INICIAL
-============================= */
-
-for (
-    let i = 0;
-    i < 38;
-    i++
-) {
-
-    crearFlor();
-
-}
-
-
-/* =============================
-   MENSAJES PARA MAMÁ
-============================= */
-
-const mensajes = [
-
-    "🌷 Mamá, eres una de las bendiciones más hermosas de mi vida.",
-
-    "💗 Tu amor ha sido mi refugio, mi fuerza y mi inspiración.",
-
-    "🌸 Que la vida te devuelva multiplicado todo el amor que siempre has dado.",
-
-    "💐 Gracias por hacer del mundo un lugar más bonito con tu presencia.",
-
-    "💕 No existen palabras suficientes para agradecer todo el amor que me has dado.",
-
-    "🌹 Tu cariño, tus consejos y tu fortaleza son regalos que llevaré siempre en mi corazón.",
-
-    "✨ Hoy quiero recordarte lo especial, valiosa y maravillosa que eres."
-
-];
-
-
-let indiceMensaje = 0;
-
-
-/* =============================
-   BOTON SORPRESA
-============================= */
-
-boton.addEventListener(
-
-    "click",
-
-    function () {
-
-
-        sorpresa.classList.remove(
-            "animar"
-        );
-
-
-        void sorpresa.offsetWidth;
-
-
-        sorpresa.textContent =
-
-            mensajes[
-                indiceMensaje
-            ];
-
-
-        sorpresa.classList.add(
-            "animar"
-        );
-
-
-        indiceMensaje++;
-
-
-        if (
-            indiceMensaje
-            >=
-            mensajes.length
-        ) {
-
-            indiceMensaje = 0;
-
-        }
-
-
-        boton.innerHTML =
-
-            "💕 Otro mensaje para mamá";
-
-
-        /* Lluvia especial */
-
-        for (
-            let i = 0;
-            i < 12;
-            i++
-        ) {
-
-            setTimeout(
-
-                function () {
-
-                    crearFlor(true);
-
-                },
-
-                i
-                *
-                80
-
-            );
-
-        }
-
+    if (!reducedMotion) {
+      for (let i = 0; i < 28; i++) {
+        crearFlor();
+      }
     }
 
-);
+    const mensajes = [
+      "🌷 Mamá, eres una de las bendiciones más hermosas de mi vida.",
+      "✨ Tu amor ha sido mi refugio, mi fuerza y mi inspiración.",
+      "🌸 Que la vida te devuelva multiplicado todo el amor que siempre has dado.",
+      "💗 Gracias por hacer del mundo un lugar más bonito con tu presencia.",
+      "🌹 Tu cariño, tus consejos y tu fortaleza son regalos que llevo siempre en el corazón.",
+      "🎀 Hoy quiero recordarte lo especial, valiosa y maravillosa que eres."
+    ];
 
-</script>
+    let indiceMensaje = 0;
 
+    boton.addEventListener("click", () => {
+      sorpresa.classList.remove("animar");
+      void sorpresa.offsetWidth;
 
+      sorpresa.textContent = mensajes[indiceMensaje];
+      sorpresa.classList.add("animar");
+
+      indiceMensaje = (indiceMensaje + 1) % mensajes.length;
+
+      if (!reducedMotion) {
+        for (let i = 0; i < 12; i++) {
+          window.setTimeout(
+            () => crearFlor(true),
+            i * 80
+          );
+        }
+      }
+    });
+
+    form.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+
+      const nombre = nombreInput.value.trim();
+
+      mensajePrincipal.innerHTML = nombre
+        ? `Para <strong>${escaparHTML(nombre)}</strong>, la mujer que llena cada día de ternura, paciencia y amor.`
+        : "Para la mujer que llena cada día de ternura, paciencia y amor.";
+
+      nombreInput.blur();
+    });
+
+    botonCompartir.addEventListener("click", async () => {
+      const texto = "Feliz Día de la Madre 🌷";
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: document.title,
+            text: texto,
+            url: location.href
+          });
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(location.href);
+
+        botonCompartir.textContent = "¡Enlace copiado!";
+
+        window.setTimeout(() => {
+          botonCompartir.textContent = "Compartir";
+        }, 1800);
+      } catch {
+        window.prompt("Copia este enlace:", location.href);
+      }
+    });
+  </script>
 </body>
 </html>
