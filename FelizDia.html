@@ -13,36 +13,41 @@
       --texto: #684d59;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    html, body {
+    html,
+    body {
       width: 100%;
       min-height: 100%;
       margin: 0;
     }
 
     body {
-  overflow-x: hidden;
-  color: var(--texto);
-  font-family: Georgia, "Times New Roman", serif;
-  background: transparent;
-}
+      overflow-x: hidden;
+      color: var(--texto);
+      font-family: Georgia, "Times New Roman", serif;
+      background: transparent;
     }
 
-    button, input { font: inherit; }
+    button,
+    input {
+      font: inherit;
+    }
 
-   .madre-app {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 32px 18px;
-  background: transparent;
-}
+    .madre-app {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 32px 18px;
+      background: transparent;
+    }
 
     .blur {
       position: absolute;
@@ -72,14 +77,14 @@
       width: min(680px, 100%);
       padding: 42px 50px 36px;
       text-align: center;
-      background: rgba(255, 255, 255, .78);
-      border: 1px solid rgba(255, 255, 255, .95);
+      background: rgba(255, 255, 255, .48);
+      border: 1px solid rgba(255, 255, 255, .75);
       border-radius: 32px;
       box-shadow:
         0 30px 80px rgba(121, 78, 104, .15),
-        inset 0 1px 0 #fff;
-      backdrop-filter: blur(13px);
-      -webkit-backdrop-filter: blur(13px);
+        inset 0 1px 0 rgba(255, 255, 255, .75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       animation: aparecer-tarjeta .8s ease-out both;
     }
 
@@ -132,7 +137,9 @@
       background: linear-gradient(90deg, #d8a9b9, transparent);
     }
 
-    .corazon { font-size: 21px; }
+    .corazon {
+      font-size: 21px;
+    }
 
     .personalizar {
       display: flex;
@@ -285,8 +292,15 @@
         transform: translate3d(0, -120px, 0) rotate(0);
         opacity: 0;
       }
-      10% { opacity: .85; }
-      90% { opacity: .70; }
+
+      10% {
+        opacity: .85;
+      }
+
+      90% {
+        opacity: .70;
+      }
+
       100% {
         transform: translate3d(var(--movimiento), 110vh, 0) rotate(540deg);
         opacity: 0;
@@ -294,8 +308,14 @@
     }
 
     @keyframes flotar {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px) scale(1.05); }
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-7px) scale(1.05);
+      }
     }
 
     @keyframes aparecer {
@@ -303,6 +323,7 @@
         opacity: 0;
         transform: translateY(10px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -314,6 +335,7 @@
         opacity: 0;
         transform: translateY(18px) scale(.98);
       }
+
       to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -336,9 +358,17 @@
         letter-spacing: 4px;
       }
 
-      .subtitulo { letter-spacing: 3px; }
-      .mensaje-principal { font-size: 17px; }
-      .mensaje-secundario { font-size: 14px; }
+      .subtitulo {
+        letter-spacing: 3px;
+      }
+
+      .mensaje-principal {
+        font-size: 17px;
+      }
+
+      .mensaje-secundario {
+        font-size: 14px;
+      }
 
       .frase {
         margin: 18px auto;
@@ -356,12 +386,19 @@
         width: 100%;
       }
 
-      .sorpresa { font-size: 15px; }
+      .sorpresa {
+        font-size: 15px;
+      }
     }
 
     @media (max-width: 380px) {
-      h1 { font-size: 39px; }
-      .tarjeta { padding: 26px 14px 22px; }
+      h1 {
+        font-size: 39px;
+      }
+
+      .tarjeta {
+        padding: 26px 14px 22px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -373,7 +410,9 @@
         transition-duration: .01ms !important;
       }
 
-      .petalo { display: none; }
+      .petalo {
+        display: none;
+      }
     }
 
     @media print {
@@ -389,7 +428,9 @@
         background: #fff7f4;
       }
 
-      .tarjeta { box-shadow: none; }
+      .tarjeta {
+        box-shadow: none;
+      }
     }
   </style>
 </head>
@@ -564,39 +605,3 @@
 
       mensajePrincipal.innerHTML = nombre
         ? `Para <strong>${escaparHTML(nombre)}</strong>, la mujer que llena cada día de ternura, paciencia y amor.`
-        : "Para la mujer que llena cada día de ternura, paciencia y amor.";
-
-      nombreInput.blur();
-    });
-
-    botonCompartir.addEventListener("click", async () => {
-      const texto = "Feliz Día de la Madre 🌷";
-
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: document.title,
-            text: texto,
-            url: location.href
-          });
-          return;
-        } catch (error) {
-          if (error.name === "AbortError") return;
-        }
-      }
-
-      try {
-        await navigator.clipboard.writeText(location.href);
-
-        botonCompartir.textContent = "¡Enlace copiado!";
-
-        window.setTimeout(() => {
-          botonCompartir.textContent = "Compartir";
-        }, 1800);
-      } catch {
-        window.prompt("Copia este enlace:", location.href);
-      }
-    });
-  </script>
-</body>
-</html>
