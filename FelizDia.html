@@ -605,3 +605,39 @@
 
       mensajePrincipal.innerHTML = nombre
         ? `Para <strong>${escaparHTML(nombre)}</strong>, la mujer que llena cada día de ternura, paciencia y amor.`
+        : "Para la mujer que llena cada día de ternura, paciencia y amor.";
+
+      nombreInput.blur();
+    });
+
+    botonCompartir.addEventListener("click", async () => {
+      const texto = "Feliz Día de la Madre 🌷";
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: document.title,
+            text: texto,
+            url: location.href
+          });
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(location.href);
+
+        botonCompartir.textContent = "¡Enlace copiado!";
+
+        window.setTimeout(() => {
+          botonCompartir.textContent = "Compartir";
+        }, 1800);
+      } catch {
+        window.prompt("Copia este enlace:", location.href);
+      }
+    });
+  </script>
+</body>
+</html>
