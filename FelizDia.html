@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz Día de la Madre</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    overflow-x: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+/* =============================
+   CONTENEDOR PRINCIPAL
+============================= */
+
+.madre-app {
+
+    --rosa: #e8a1b4;
+    --rosa-oscuro: #a75c76;
+    --lavanda: #b7a2d8;
+    --texto: #684d59;
+
+    position: relative;
+
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 45px 18px;
+
+    color: var(--texto);
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(255, 219, 229, 0.8),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 85%,
+            rgba(218, 207, 247, 0.8),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #fff7f4 0%,
+            #fbe9ef 32%,
+            #eee8fb 67%,
+            #e8f4f2 100%
+        );
+
+}
+
+
+/* =============================
+   DECORACIÓN DE FONDO
+============================= */
+
+.blur {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(30px);
+
+    opacity: 0.45;
+
+    pointer-events: none;
+}
+
+.blur1 {
+
+    width: 330px;
+    height: 330px;
+
+    background: #ffd5df;
+
+    top: -150px;
+    left: -140px;
+}
+
+.blur2 {
+
+    width: 350px;
+    height: 350px;
+
+    background: #d9cff7;
+
+    bottom: -160px;
+    right: -150px;
+}
+
+
+/* =============================
+   TARJETA
+============================= */
+
+.tarjeta {
+
+    position: relative;
+
+    z-index: 10;
+
+    width: min(680px, 100%);
+
+    padding: 48px 50px 42px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.72);
+
+    border: 1px solid rgba(255, 255, 255, 0.95);
+
+    border-radius: 32px;
+
+    box-shadow:
+
+        0 30px 80px rgba(121, 78, 104, 0.15),
+
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+
+    backdrop-filter: blur(13px);
+
+    -webkit-backdrop-filter: blur(13px);
+}
+
+
+/* =============================
+   FLORES SUPERIORES
+============================= */
+
+.flores-superiores {
+
+    font-size: 35px;
+
+    letter-spacing: 8px;
+
+    margin-bottom: 12px;
+
+    animation: flotar 3.5s ease-in-out infinite;
+}
+
+
+/* =============================
+   TEXTO SUPERIOR
+============================= */
+
+.subtitulo {
+
+    margin:
+
+        5px 0
+        10px;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 4px;
+
+    color: #a77b8c;
+}
+
+
+/* =============================
+   TITULO
+============================= */
+
+h1 {
+
+    margin: 0;
+
+    font-size: clamp(
+        43px,
+        7vw,
+        70px
+    );
+
+    font-weight: 500;
+
+    line-height: 1;
+
+    color: #a45e77;
+
+    text-shadow:
+        0 3px 18px
+        rgba(183, 117, 143, 0.14);
+}
+
+h1 span {
+
+    color: #8d78b1;
+
+    font-style: italic;
+}
+
+
+/* =============================
+   DIVISOR
+============================= */
+
+.divisor {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin: 26px auto;
+
+    color: #d493aa;
+}
+
+.linea {
+
+    display: block;
+
+    width: 60px;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d8a9b9
+    );
+}
+
+.linea.derecha {
+
+    background: linear-gradient(
+        90deg,
+        #d8a9b9,
+        transparent
+    );
+}
+
+.corazon {
+
+    font-size: 21px;
+}
+
+
+/* =============================
+   MENSAJES
+============================= */
+
+.mensaje-principal {
+
+    max-width: 530px;
+
+    margin:
+        0 auto
+        14px;
+
+    font-size: 19px;
+
+    line-height: 1.65;
+
+    color: #78596a;
+}
+
+.mensaje-secundario {
+
+    max-width: 555px;
+
+    margin: auto;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    color: #7d6971;
+}
+
+
+/* =============================
+   FRASE
+============================= */
+
+.frase {
+
+    max-width: 540px;
+
+    margin:
+        25px auto;
+
+    padding:
+        18px
+        24px;
+
+    background:
+        rgba(
+            244,
+            226,
+            238,
+            0.55
+        );
+
+    border-radius: 18px;
+
+    color: #98697c;
+
+    font-size: 17px;
+
+    font-style: italic;
+
+    line-height: 1.6;
+}
+
+
+/* =============================
+   BOTON
+============================= */
+
+.boton {
+
+    border: none;
+
+    border-radius: 50px;
+
+    padding:
+
+        15px
+        28px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #e49ab1,
+            #ac91d0
+        );
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+
+        0 10px 25px
+        rgba(
+            179,
+            132,
+            167,
+            0.30
+        );
+
+    transition:
+
+        transform 0.25s ease,
+
+        box-shadow 0.25s ease;
+}
+
+.boton:hover {
+
+    transform:
+
+        translateY(-3px)
+        scale(1.02);
+
+    box-shadow:
+
+        0 16px 35px
+        rgba(
+            179,
+            132,
+            167,
+            0.36
+        );
+}
+
+.boton:active {
+
+    transform:
+        translateY(0)
+        scale(0.98);
+}
+
+
+/* =============================
+   MENSAJE SORPRESA
+============================= */
+
+.sorpresa {
+
+    min-height: 30px;
+
+    max-width: 520px;
+
+    margin:
+
+        18px auto
+        0;
+
+    color: #9b6179;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    line-height: 1.5;
+
+    transition: 0.4s;
+}
+
+.sorpresa.animar {
+
+    animation:
+        aparecer
+        0.6s ease;
+}
+
+
+/* =============================
+   FIRMA
+============================= */
+
+.firma {
+
+    margin:
+
+        12px 0
+        0;
+
+    color: #ad8292;
+
+    font-size: 16px;
+
+    font-style: italic;
+}
+
+
+/* =============================
+   TEXTO INFERIOR
+============================= */
+
+.texto-inferior {
+
+    position: relative;
+
+    z-index: 10;
+
+    text-align: center;
+
+    margin:
+        25px 0
+        0;
+
+    padding:
+
+        0
+        12px;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    color: #947786;
+}
+
+
+/* =============================
+   LLUVIA DE FLORES
+============================= */
+
+.petalo {
+
+    position: absolute;
+
+    top: -80px;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    opacity: 0;
+
+    filter:
+
+        drop-shadow(
+            0 4px 4px
+            rgba(119, 67, 94, 0.10)
+        );
+
+    animation:
+
+        caer
+        linear
+        infinite;
+}
+
+
+/* =============================
+   ANIM
